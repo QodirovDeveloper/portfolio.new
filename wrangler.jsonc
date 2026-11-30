@@ -1,0 +1,13 @@
+// Portfolio: faqat statik fayllar (public/). Deploy: npx.cmd wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "xasanboydev.uz", "custom_domain": true },
+    { "pattern": "www.xasanboydev.uz", "custom_domain": true }
+  ]
+}

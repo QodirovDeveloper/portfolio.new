@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xasanboy — Frontend dasturchi</title>
+  <meta name="description" content="Xasanboy — frontend dasturchi. React, TypeScript va Cloudflare'da ishlaydigan loyihalar.">
+  <meta property="og:title" content="Xasanboy — Frontend dasturchi">
+  <meta property="og:description" content="React, TypeScript va Cloudflare'da ishlaydigan loyihalar.">
+  <meta property="og:url" content="https://xasanboydev.uz/">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0c0e'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%237ee0a8'>X</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Onest va Source Code Pro: ikkalasida ham oʻ/gʻ (U+02BB) belgisi bor -->
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #131519;
+      --line: #23262d;
+      --text: #e8e9ec;
+      --muted: #8b909a;
+      --accent: #7ee0a8;
+      --sans: "Onest", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 400 17px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { padding: 20px 0; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font: 500 15px var(--mono); text-decoration: none; }
+    .logo b { color: var(--accent); font-weight: 500; }
+    nav { display: flex; gap: 4px; }
+    nav a {
+      font-size: 15px; color: var(--muted); text-decoration: none;
+      padding: 10px 12px; border-radius: 8px;
+    }
+    nav a:hover { color: var(--text); background: var(--surface); }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 400 13px var(--mono); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+    }
+    .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-size: clamp(40px, 9vw, 64px); line-height: 1.05; font-weight: 700;
+      letter-spacing: -0.03em; margin: 24px 0 16px;
+    }
+    h1 span { color: var(--muted); }
+    .lead { font-size: 19px; color: var(--muted); max-width: 30em; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font: 500 13px var(--mono); color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 24px;
+    }
+
+    /* Projects */
+    .projects { display: grid; gap: 16px; }
+    .card {
+      display: block; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px; transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: #3a3f48; transform: translateY(-2px); }
+    .card:active { transform: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .arrow { font-family: var(--mono); color: var(--accent); flex: none; }
+    .card p { color: var(--muted); margin: 8px 0 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .chips li {
+      font: 400 13px var(--mono); color: var(--text);
+      border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px;
+    }
+    .url { display: block; margin-top: 16px; font: 400 13px var(--mono); color: var(--muted); }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; list-style: none; }
+    .skills li {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px 14px; font-size: 15px;
+    }
+    .skills small { display: block; font: 400 12px var(--mono); color: var(--accent); }
+
+    footer { padding: 40px 0 56px; border-top: 1px solid var(--line); }
+    footer p { font: 400 13px var(--mono); color: var(--muted); }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="/">xasanboy<b>.dev</b></a>
+      <nav>
+        <a href="#loyihalar">Loyihalar</a>
+        <a href="#konikmalar">Koʻnikmalar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="tag"><i></i>Yangi loyihalarga ochiqman</span>
+      <h1>Xasanboy<br><span>Frontend dasturchi</span></h1>
+      <p class="lead">Telefonda qulay ishlaydigan veb-ilovalar yarataman. Hozir backend'ni ham oʻrganyapman.</p>
+    </div>
+
+    <section id="loyihalar">
+      <h2>Loyihalar</h2>
+      <div class="projects">
+        <a class="card" href="https://headway.headway-4th.workers.dev" target="_blank" rel="noopener">
+          <div class="card-top">
+            <h3>Headway 4th</h3>
+            <span class="arrow">↗</span>
+          </div>
+          <p>Ingliz tili darsligi uchun sayt: 5 daraja, mashqlar va audio. Oʻquvchilar XP yigʻadi, reytingda bellashadi.</p>
+          <ul class="chips">
+            <li>React</li><li>TypeScript</li><li>Tailwind</li><li>Cloudflare Workers</li><li>D1</li>
+          </ul>
+          <span class="url">headway.headway-4th.workers.dev</span>
+        </a>
+
+        <a class="card" href="https://time.xasanboydev.uz" target="_blank" rel="noopener">
+          <div class="card-top">
+            <h3>Time management</h3>
+            <span class="arrow">↗</span>
+          </div>
+          <p>Kun rejasi: vazifalar muhimlik boʻyicha, taymer, tanaffus va qoʻngʻiroq. Uch tilda ishlaydi.</p>
+          <ul class="chips">
+            <li>React 19</li><li>TypeScript</li><li>Zustand</li><li>Tailwind v4</li><li>Vitest</li>
+          </ul>
+          <span class="url">time.xasanboydev.uz</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="konikmalar">
+      <h2>Koʻnikmalar</h2>
+      <ul class="skills">
+        <li><small>til</small>JavaScript</li>
+        <li><small>til</small>TypeScript</li>
+        <li><small>UI</small>React</li>
+        <li><small>UI</small>Tailwind CSS</li>
+        <li><small>holat</small>Zustand</li>
+        <li><small>build</small>Vite</li>
+        <li><small>server</small>Cloudflare Workers</li>
+        <li><small>oʻrganyapman</small>Node.js</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Xasanboy · xasanboydev.uz</p>
+    </div>
+  </footer>
+</body>
+</html>
